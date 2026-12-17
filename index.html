@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ARG｜遺忘的歷史記錄器</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#2b3b52;--text:#e8f0fa;--muted:#9fb0c5;--cyan:#63d9e8;--green:#70e0a1;--amber:#f4c56b;--red:#ff7c86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18304a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.browser{max-width:1180px;margin:24px auto;padding:0 16px}
+.chrome{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#101a29;box-shadow:0 24px 80px #0008}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#172337;border-bottom:1px solid var(--line)}
+.lights{display:flex;gap:7px}.lights i{width:11px;height:11px;border-radius:50%;background:#ff6c68}.lights i:nth-child(2){background:#f5c451}.lights i:nth-child(3){background:#55c878}
+.brand{font-weight:750;letter-spacing:.04em;color:#c8d7e8}.top-actions{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:#203149;color:var(--text);border-radius:10px;padding:9px 13px;min-height:42px}.btn:hover{border-color:var(--cyan);background:#263d58}.btn.primary{background:#116274;border-color:#278b9d}.btn.danger{background:#482934;border-color:#75404c}
+.tabs{display:flex;gap:5px;padding:9px 12px 0;background:#111c2b;overflow-x:auto}
+.tab{white-space:nowrap;border:1px solid transparent;border-bottom:0;background:#1a293d;color:#aebdd0;padding:10px 15px;border-radius:10px 10px 0 0;min-height:44px}
+.tab[aria-selected=true]{background:#26384f;color:#fff;border-color:#40556e}
+.addressbar{display:flex;align-items:center;gap:9px;padding:10px 14px;background:#26384f;border-top:1px solid #344a65}
+.lock{color:var(--green)}.url{flex:1;min-width:0;color:#cbd9e8;background:#17263a;border:1px solid #40556e;border-radius:9px;padding:8px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{min-height:600px;padding:clamp(18px,4vw,38px);background:linear-gradient(135deg,#101b2a,#0e1725)}
+.page{display:none}.page.active{display:block}.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:10px 0 14px}h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}
+p{color:#c1cede}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(145deg,#19283c,#142135);border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0}
+.status{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;padding:5px 10px;border-radius:99px;background:#203c46;color:#8ce9d0;font-size:.85rem;border:1px solid #32636a}
+.progress{height:10px;background:#0b1421;border-radius:99px;overflow:hidden;margin:12px 0}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#36b7c8,#70e0a1);transition:width .3s}
+.steps{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:center;color:var(--muted)}.step.done{color:var(--green)}.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #52657c;font-size:.8rem;flex:none}.step.done .dot{background:#164c3b;border-color:#3d9c77;color:#b4ffdb}
+.field{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.field input{flex:1;min-width:190px;background:#0b1523;border:1px solid #425671;color:#fff;border-radius:10px;padding:12px 13px;min-height:46px}
+.notice{padding:12px 14px;border-left:3px solid var(--amber);background:#342d20;color:#f4dfb3;border-radius:6px;margin:14px 0}.success{border-left-color:var(--green);background:#153329;color:#baf5d5}.error{border-left-color:var(--red);background:#3a202b;color:#ffc2c7}
+.hero{padding:28px;border-radius:16px;background:linear-gradient(120deg,#163b52,#1a2a43 60%,#19243a);border:1px solid #35546b}
+.hero p{max-width:720px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{padding:14px;border-radius:12px;background:#0c1b2a;border:1px solid #2b455a}.stat strong{display:block;font-size:1.25rem;color:#fff}
+.footerlink{margin-top:35px;text-align:right;font-size:11px;color:#71869d}.footerlink button{border:0;background:none;color:#71869d;text-decoration:underline;padding:4px;font-size:11px}
+.archive{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0b0e12;border:1px solid #52606d;color:#c6d0d8;padding:20px;border-radius:8px}
+.archive h1{font-family:Georgia,serif;color:#d6dce2;font-size:1.8rem}.archive .oldtag{color:#f3c96b;border:1px solid #6d5b30;padding:3px 8px;display:inline-block;font-size:.85rem}
+.archive input{font-family:inherit;background:#080b0e;color:#baf5d5;border:1px solid #66737d;padding:12px;border-radius:3px;width:100%;margin:8px 0}
+.archive button{font-family:inherit;border-radius:3px;background:#334653;color:#e5edf2;border:1px solid #74818b;padding:11px 15px;min-height:44px}
+.log{white-space:pre-wrap;overflow-wrap:anywhere;background:#05090d;color:#8de4b2;border:1px solid #31433c;padding:14px;margin-top:15px;min-height:72px}
+.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.news{background:#19283a;border:1px solid var(--line);border-radius:12px;padding:16px}.news small{color:var(--cyan);font-weight:700}.news.key{grid-column:1/-1;border-color:#54758b;background:linear-gradient(135deg,#1b3145,#18283a)}
+code{color:#a9e9f2;background:#0a1522;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.modalbox{width:min(850px,100%);max-height:85vh;overflow:auto;background:#111d2d;border:1px solid #536982;border-radius:14px;padding:18px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b5d7e8;background:#08111d;padding:15px;border-radius:8px}
+.toast{min-height:24px;margin-top:10px;color:var(--amber)}
+@media(max-width:760px){.browser{margin:0;padding:0}.chrome{border-radius:0;border-left:0;border-right:0}.topbar{padding:10px}.brand{font-size:.9rem}.top-actions .btn{padding:8px;font-size:.82rem}.grid{grid-template-columns:1fr}main{min-height:calc(100vh - 150px);padding:18px}.stats{grid-template-columns:1fr}.news-list{grid-template-columns:1fr}.news.key{grid-column:auto}.tabs{padding-left:8px}.tab{padding:9px 12px}}
+</style>
+</head>
+<body>
+<div class="browser">
+<div class="chrome">
+  <header class="topbar">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand">ARG SIMULATED BROWSER</div>
+    <div class="top-actions">
+      <button class="btn" id="sourceBtn">檢視原始碼</button>
+      <button class="btn danger" id="resetBtn">重置進度</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="模擬瀏覽器分頁">
+    <button class="tab" data-page="bounty" aria-selected="true">任務網</button>
+    <button class="tab" data-page="trade" aria-selected="false">深淵貿易</button>
+    <button class="tab" data-page="news" aria-selected="false">科技新聞</button>
+  </nav>
+  <div class="addressbar"><span class="lock">●</span><div class="url" id="url">https://bounty-hub.local/mission</div></div>
+  <main>
+    <section class="page active" id="page-bounty">
+      <div class="eyebrow">Independent security research network / 2026</div>
+      <div class="grid">
+        <div>
+          <h1>遺忘的歷史記錄器</h1>
+          <p>確認「深淵貿易」遺留的舊版日誌模組是否仍具風險。這是一項授權範圍內的白帽調查模擬任務。</p>
+          <div class="card">
+            <div class="status"><h2>任務簡報</h2><span class="pill" id="statusPill">偵察中</span></div>
+            <p>找到仍在運作的歷史記錄器頁面，確認其版本資訊，並透過遊戲內的無害測試字串取得內部稽核驗證碼。</p>
+            <div class="progress"><span id="progressBar"></span></div>
+            <div class="muted" id="progressText">任務進度：0 / 3</div>
+          </div>
+          <div class="card">
+            <h2>回報驗證碼</h2>
+            <p class="muted">完成調查後，將異常稽核快照中的 Token 填入此處。</p>
+            <div class="field"><input id="tokenInput" placeholder="輸入內部稽核驗證碼" autocomplete="off"><button class="btn primary" id="submitToken">送出回報</button></div>
+            <div id="reportMessage" class="toast" aria-live="polite"></div>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h2>調查流程</h2>
+            <div class="steps">
+              <div class="step" id="s1"><span class="dot">1</span>讀取任務簡報</div>
+              <div class="step" id="s2"><span class="dot">2</span>找到關鍵新聞線索</div>
+              <div class="step" id="s3"><span class="dot">3</span>定位舊版系統並取得快照</div>
+            </div>
+          </div>
+          <div class="card"><h3>調查備註</h3><p class="muted">請勿將遊戲內的模擬語法用於任何真實系統。本頁所有互動均在本機前端完成。</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-trade">
+      <div id="tradeHome">
+        <div class="hero">
+          <div class="eyebrow">Abyss Trade International</div>
+          <h1>深淵貿易</h1>
+          <p>連結全球港口，運送值得信賴的未來。深淵貿易專注於遠洋貨運、冷鏈物流與跨國供應鏈管理，為合作夥伴提供穩定可靠的運輸服務。</p>
+          <div class="stats"><div class="stat"><strong>42</strong><span class="muted">合作港口</span></div><div class="stat"><strong>18 年</strong><span class="muted">航運經驗</span></div><div class="stat"><strong>24 / 7</strong><span class="muted">物流監控</span></div></div>
+        </div>
+        <div class="grid">
+          <div class="card"><h2>航運公告</h2><p>亞太航線冬季班表已更新，部分港口將進行例行設備維護。冷鏈貨物追蹤服務維持正常。</p></div>
+          <div class="card"><h2>聯絡我們</h2><p>企業合作與貨運諮詢<br>service@abyss-trade.example</p></div>
+        </div>
+        <div class="footerlink">© 2026 ABYSS TRADE INTERNATIONAL　<button id="archiveLink" title="Archive / 舊版查詢">Archive / 舊版查詢</button></div>
+      </div>
+      <div id="archiveView" hidden>
+        <div class="archive">
+          <div class="oldtag">INTERNAL ARCHIVE SERVICE</div>
+          <h1>歷史記錄器 / Archive Query</h1>
+          <p>Legacy-Logger v2.14.1</p>
+          <hr style="border-color:#39434b">
+          <p>輸入新聞報導中提及的無害模擬測試字串，以檢視預先準備的稽核快照。</p>
+          <label for="probeInput">Query payload</label>
+          <input id="probeInput" placeholder="等待測試字串..." autocomplete="off" spellcheck="false">
+          <button id="probeBtn">執行模擬查詢</button>
+          <button id="backHome" style="margin-left:6px">返回公司首頁</button>
+          <div class="log" id="auditLog">[SYSTEM] Archive service ready.
+[INFO] Awaiting authorized audit probe...</div>
+          <p style="font-size:.82rem;color:#84939c">注意：此介面僅為劇情模擬，不會連線、解析或執行任何外部指令。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-news">
+      <div class="eyebrow">Daily Tech Pulse / 2026-12-17</div>
+      <h1>科技脈動</h1>
+      <p>每日科技、商業與數位生活快訊。</p>
+      <div class="news-list">
+        <article class="news"><small>MARKET / 08:20</small><h3>咖啡豆期貨價格本週小幅波動</h3><p>國際市場受到產區天候與物流成本影響，部分品項價格出現調整。</p></article>
+        <article class="news"><small>MOBILE / 09:45</small><h3>智慧型手機推出全新海霧藍配色</h3><p>新色預計於年底前在部分市場上市，硬體規格維持不變。</p></article>
+        <article class="news"><small>GAMES / 11:10</small><h3>知名遊戲公布冬季聯名活動</h3><p>活動將推出限定外觀與期間任務，更多細節預計下週公開。</p></article>
+        <article class="news"><small>SCIENCE / 13:30</small><h3>研究團隊展示新型海洋溫度感測器</h3><p>新設備可長時間部署於遠洋環境，協助蒐集海洋氣候資料。</p></article>
+        <article class="news key">
+          <small>SECURITY / SPECIAL REPORT</small>
+          <h2>五年過去了，為什麼某些公司的「歷史記錄器」還在跑舊版？</h2>
+          <p>2021 年底公開的 Log4Shell（CVE-2021-44228）事件，讓全球企業重新檢視 Java 日誌元件的使用情況。漏洞雖早已獲得修補，卻仍有少數遺留系統因維護責任不明而未完成更新。</p>
+          <p>本篇虛構調查案例將舊版範圍設定為 <code>2.0 ~ 2.14.1</code>。若在本遊戲的封閉模擬器中進行檢查，請使用下列<strong>無害遊戲測試語法</strong>：</p>
+          <p><code id="probeSyntax">${jndi:audit://probe}</code></p>
+          <p class="muted">請將上方字串複製到「深淵貿易」網站的舊版查詢介面。此字串只會觸發本遊戲預設的前端事件，不會執行 JNDI 查詢或對外連線。</p>
+          <button class="btn" id="copyProbe">複製測試字串</button>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+<p class="muted" style="text-align:center;font-size:.82rem;padding:10px">ARG: THE FORGOTTEN LOGGER · 單機劇情模擬 · 進度自動儲存於此瀏覽器</p>
+</div>
+
+<div class="modal" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceTitle">
+  <div class="modalbox"><div class="modalhead"><h2 id="sourceTitle">模擬原始碼 / DevTools</h2><button class="btn" id="closeSource">關閉</button></div><p class="muted">這是遊戲提供的線索視窗，不是真正的瀏覽器開發者工具。</p><pre id="sourceText"></pre></div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const TOKEN = "ABYSS-2141-AUDIT-OK";
+  const PROBE = "${jndi:audit://probe}";
+  const STORAGE_KEY = "forgotten-logger-arg-v1";
+  const state = { news:false, located:false, snapshot:false, complete:false, page:"bounty", archive:false };
+  const $ = id => document.getElementById(id);
+  function save(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({news:state.news,located:state.located,snapshot:state.snapshot,complete:state.complete}));}catch(e){} render(); }
+  function load(){ try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");Object.assign(state,v);}catch(e){} render(); }
+  function render(){
+    const count=(state.news?1:0)+(state.located?1:0)+(state.snapshot?1:0);
+    $("progressBar").style.width=(count/3*100)+"%";
+    $("progressText").textContent=`任務進度：${count} / 3`;
+    $("statusPill").textContent=state.complete?"任務結案":state.snapshot?"已取得驗證碼":state.located?"已定位舊版系統":state.news?"已發現線索":"偵察中";
+    ["s1","s2","s3"].forEach((id,i)=>$(id).classList.toggle("done",i===0?true:i===1?state.news:state.snapshot));
+    if(state.complete){$("reportMessage").textContent="驗證成功。調查報告已歸檔，懸賞任務正式結案。";$("reportMessage").className="toast success";}
+  }
+  function go(page){
+    state.page=page;
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    $("page-"+page).classList.add("active");
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.page===page)));
+    $("url").textContent=page==="bounty"?"https://bounty-hub.local/mission":page==="trade"?(state.archive?"http://abyss-trade.internal/archive":"https://abyss-trade.internal/"):"https://daily-tech-pulse.news/";
+    if(page==="news"){state.news=true;save();}
+    if(page==="trade" && state.archive) $("url").textContent="http://abyss-trade.internal/archive";
+  }
+  document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>go(t.dataset.page)));
+  $("archiveLink").addEventListener("click",()=>{state.archive=true;state.located=true;$("tradeHome").hidden=true;$("archiveView").hidden=false;save();$("url").textContent="http://abyss-trade.internal/archive";});
+  $("backHome").addEventListener("click",()=>{state.archive=false;$("archiveView").hidden=true;$("tradeHome").hidden=false;$("url").textContent="https://abyss-trade.internal/";});
+  $("probeBtn").addEventListener("click",()=>{
+    const val=$("probeInput").value.trim();
+    if(val!==PROBE){$("auditLog").textContent="[WARN] No matching audit pattern.\n[INFO] Review the security bulletin for the approved simulation syntax.";return;}
+    state.snapshot=true;save();
+    $("auditLog").textContent="[SYSTEM] Simulation pattern recognized.\n[CHECK] Legacy-Logger v2.14.1\n[EVENT] Archived audit snapshot exposed.\n[RESULT] Internal audit token: "+TOKEN+"\n[NOTE] Front-end simulation only. No external request was made.";
+  });
+  $("submitToken").addEventListener("click",()=>{
+    const value=$("tokenInput").value.trim();
+    if(value===TOKEN && state.snapshot){state.complete=true;save();}
+    else {$("reportMessage").textContent=state.snapshot?"驗證碼不正確，請重新檢查快照。":"尚未取得稽核快照，請先完成調查。";$("reportMessage").className="toast error";}
+  });
+  $("copyProbe").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(PROBE);$("copyProbe").textContent="已複製";}catch(e){$("copyProbe").textContent="請手動選取字串";} 
+  });
+  const sourceHints={
+    bounty:"<!-- bounty-hub.local -->\n<!-- 任務目標：abyss-trade.internal -->\n<!-- 回報條件：取得內部稽核 Token -->",
+    trade:"<!-- legacy archive route: /archive -->\n<!-- Archive / 舊版查詢 -->\n<!-- Engine: Legacy-Logger v2.14.1 -->",
+    news:"<!-- Special report -->\n<!-- Affected range in this fictional scenario: 2.0 ~ 2.14.1 -->\n<!-- Safe game probe: ${jndi:audit://probe} -->"
+  };
+  $("sourceBtn").addEventListener("click",()=>{$("sourceText").textContent=sourceHints[state.page]||sourceHints.bounty;$("sourceModal").classList.add("open");});
+  $("closeSource").addEventListener("click",()=>$("sourceModal").classList.remove("open"));
+  $("sourceModal").addEventListener("click",e=>{if(e.target===$("sourceModal"))$("sourceModal").classList.remove("open");});
+  $("resetBtn").addEventListener("click",()=>{
+    if(!confirm("確定重置所有解謎進度？"))return;
+    localStorage.removeItem(STORAGE_KEY);Object.assign(state,{news:false,located:false,snapshot:false,complete:false,archive:false});
+    $("tradeHome").hidden=false;$("archiveView").hidden=true;$("probeInput").value="";$("tokenInput").value="";
+    $("auditLog").textContent="[SYSTEM] Archive service ready.\n[INFO] Awaiting authorized audit probe.";
+    $("reportMessage").textContent="";go("bounty");render();
+  });
+  load();
+})();
+</script>
+</body>
+</html>
